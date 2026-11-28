@@ -1,0 +1,24 @@
+Senior Backend Engineer
+Remote (US)
+
+About the role
+We build high-throughput data platforms for enterprise customers.
+
+Responsibilities
+- Design and operate scalable backend services and APIs
+- Own our event streaming pipeline built on Kafka
+- Improve reliability, observability, and deployment automation
+- Mentor engineers and lead technical design reviews
+
+Requirements
+- 5+ years of professional software engineering experience
+- Strong Python skills
+- Experience with AWS and Kubernetes
+- Experience building CI/CD pipelines
+- Bachelor's degree in Computer Science or equivalent experience
+- Experience with PostgreSQL
+
+Preferred qualifications
+- Experience with Kafka or similar streaming systems
+- Experience with Terraform
+- Machine learning familiarity is a plus

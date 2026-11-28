@@ -1,0 +1,26 @@
+Dana Rivera
+Austin, TX | (512) 555-0142 | dana.rivera@example.com | linkedin.com/in/danarivera
+
+Professional Summary
+Backend engineer with a focus on data-intensive services and cloud infrastructure.
+
+Experience
+Senior Software Engineer | Northlight Analytics | Jan 2022 - Present
+- Designed and launched a real-time event ingestion service on Amazon Web Services handling 40M events/day, reducing pipeline latency by 60%
+- Led migration of 12 services from a monolith to microservices using Docker and Kubernetes
+- Mentored 4 junior engineers and established code review standards
+- Responsible for maintaining the continuous integration pipeline in Jenkins
+
+Software Engineer | Brightpath Software | Jun 2018 - Dec 2021
+- Built REST APIs in Python (Flask) serving the customer dashboard
+- Worked on PostgreSQL query optimization, cutting report generation time from 45s to 6s
+- Helped with on-call rotation and incident response
+
+Education
+B.S. Computer Science, University of Texas at Austin, 2018
+
+Skills
+Python, Flask, PostgreSQL, Docker, Kubernetes, AWS, Jenkins, Git, Redis
+
+Certifications
+- AWS Certified Solutions Architect – Associate (2023)

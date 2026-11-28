@@ -1,0 +1,15 @@
+# Personal data and build output never belong in git
+profile/
+output/
+jobs/
+dist/
+.venv/
+*.sqlite3
+accounts.json
+.session_secret
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+._*
+.env

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · CareerOS</title>
+<style>
+:root{--bg:#0f1116;--surface:#171a21;--line:#2a2e38;--ink:#eceae4;--muted:#8c91a0;--brand:#8aa2ff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 10% 0%,#1d2340 0,transparent 60%),radial-gradient(90% 70% at 100% 100%,#2a1b3d 0,transparent 55%),var(--bg);color:var(--ink);font:13px/1.5 -apple-system,"Inter",system-ui,sans-serif}
+body{display:flex;flex-direction:column;padding:12px;gap:10px}
+header{display:flex;align-items:center;gap:10px}
+.dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#5b7cff,#a35cff);font-weight:700}
+h1{font-size:13px;margin:0;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+iframe{flex:1;width:100%;min-height:200px;border:0;border-radius:14px;background:#000}
+.card{background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:12.5px}
+button[aria-pressed="true"]{background:var(--brand);color:#0b0d12;border-color:transparent}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.muted{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="dot">♪</div><h1>{{TITLE}}</h1></header>
+{{FRAME}}
+<div class="card">
+  <div class="muted" style="margin-bottom:8px">Focus sounds · generated on this computer, no internet needed</div>
+  <div class="row" id="noises">
+    <button data-n="brown" aria-pressed="false">Brown noise</button>
+    <button data-n="pink" aria-pressed="false">Soft rain</button>
+    <button data-n="white" aria-pressed="false">White noise</button>
+  </div>
+  <label class="muted" style="display:block;margin-top:10px">Volume<input type="range" id="vol" min="0" max="100" value="35"></label>
+</div>
+<script>
+let ctx,src,gain,cur=null;
+function buffer(kind){const n=ctx.sampleRate*4,b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let last=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;
+      if(kind==='white')d[i]=w*0.25;
+      else if(kind==='brown'){last=(last+0.02*w)/1.02;d[i]=last*3.2}
+      else{b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.09;b6=w*.115926}}}
+  return b}
+function stop(){if(src){src.stop();src=null}cur=null;for(const b of document.querySelectorAll('#noises button'))b.setAttribute('aria-pressed','false')}
+for(const b of document.querySelectorAll('#noises button'))b.onclick=()=>{const k=b.dataset.n;if(cur===k){stop();return}stop();
+  ctx=ctx||new AudioContext();gain=gain||ctx.createGain();gain.connect(ctx.destination);gain.gain.value=document.getElementById('vol').value/100;
+  src=ctx.createBufferSource();src.buffer=buffer(k);src.loop=true;
+  if(k==='pink'){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=2400;src.connect(f);f.connect(gain)}else src.connect(gain);
+  src.start();cur=k;b.setAttribute('aria-pressed','true')};
+document.getElementById('vol').oninput=e=>{if(gain)gain.gain.value=e.target.value/100};
+if(!'{{HAS}}'){document.body.style.justifyContent='flex-start'}
+</script>
+</body>
+</html>
