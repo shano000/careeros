@@ -1,4 +1,6 @@
-# Resume Optimizer — AI Resume Optimization & ATS Compatibility Platform (MVP)
+# CareerOS — Truthful Resume Optimization & ATS Compatibility Platform
+
+[![tests](https://github.com/shano000/careeros/actions/workflows/tests.yml/badge.svg)](https://github.com/shano000/careeros/actions/workflows/tests.yml)
 
 A truthful, explainable resume-vs-job analysis engine with an ATS
 compatibility simulator, evidence-grounded optimization suggestions, a
@@ -11,7 +13,7 @@ metrics, dates, or employment — ever.
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 # open http://localhost:8000
-pytest tests/          # 79 tests incl. adversarial cases
+pytest tests/          # 91 tests incl. adversarial cases
 ```
 
 Paste or upload a resume (PDF/DOCX/TXT), paste a job description, click
